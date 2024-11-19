@@ -4,7 +4,7 @@ import { GrClose } from "react-icons/gr";
 import { MdPhotoCamera } from "react-icons/md";
 
 
-const PopupForme = ({ popupPhase1State, handlePopupPhase1={handlePopupPhase1}  }) => {
+const PopupForme = ({ handleFormClose,handleFormSave}) => {
   return (
     <main className="  bg-[#D9D9D9] absolute h-[100vh] w-full top-0 left-0  grid   md:bg-inherit md:relative md:h-full    md:px-24    md:items-center">
       <div className=" grid">
@@ -13,7 +13,7 @@ const PopupForme = ({ popupPhase1State, handlePopupPhase1={handlePopupPhase1}  }
 
           <div className=" absolute right-2 top-2 cursor-pointer">
             {/* close icon */}
-            <span onClick={handlePopupPhase1} className="text-3xl font-bold">
+            <span onClick={handleFormClose} className="text-3xl font-bold">
               <GrClose />
             </span>
           </div>
@@ -95,7 +95,7 @@ const PopupForme = ({ popupPhase1State, handlePopupPhase1={handlePopupPhase1}  }
             </div>
 
             <div className=" md:col-span-2 flex justify-center items-center">
-              <button className="px-8 py-2 bg-black text-white rounded-md">
+              <button className="px-8 py-2 bg-black text-white rounded-md" onClick={handleFormSave}>
                 Save
               </button>
             </div>

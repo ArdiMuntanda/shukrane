@@ -5,9 +5,9 @@ import Countdown from './countdown';
 
 
 
-const HomeContenair = ({ popupPhase1State, handlePopupPhase1 }) => {
+const HomeContenair = ({ handleGrabTicket}) => {
   return (
-    <main className={popupPhase1State ? "hidden" : " grid  h-full   text-center items-center"}>
+    <main className= " grid  h-full   text-center items-center">
         {/* Description Section */}
         <section className="w-full grid  pb-2  md:pb-4 md:gap-4   text-center ">
           <h1 className=" text-4xl lg:text-8xl font-extrabold text-center">
@@ -48,7 +48,7 @@ const HomeContenair = ({ popupPhase1State, handlePopupPhase1 }) => {
                 </button>
                 <button
                   className="py-2 flex justify-evenly items-center bg-black text-white"
-                  onClick={handlePopupPhase1}
+                  onClick={handleGrabTicket}
                   
                 >
                   <span className="text-3xl">

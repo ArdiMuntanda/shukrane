@@ -6,27 +6,46 @@ import CheckTicketInfonContenair from "../components/CheckTicketInfonContenair";
 import HomeContenair from "../components/HomeContenair";
 
 const Home = () => {
-  const [popupPhase1, setPopupPhase1] = useState(false);
-  const [popupPhase2,setPopupPhase2]=useState(false)
+ 
   const buttonTitle= 'Download you ticket'
   const HeaderTitle="You just Got your ticket"
   const ParagraphDescrption="Another phrase that give explanation and clarify the context for those who came in without knowing what this plateform is for"
 
-  const handlePopupPhase1 = () => setPopupPhase1((prev) => !prev);
-  const handlePopupPhase2 = () => setPopupPhase2((prev) => !prev);
+  const [view, setView] = useState("home"); // 'home', 'form', 'ticket'
+  const handleGrabTicket = () => setView("form");
+  const handleFormClose = () => setView("home"); // Return to home on form close
+  const handleFormSave = () => setView("ticket"); // Show ticket info after saving form
+  const handleTicketClose = () => setView("form"); // Return to form on ticket close
+  const handleTicketDownload = () => setView("home"); // Stay on ticket info after download
+  
 
   return (
-    <div className=" h-full  grid  items-start gap-12  ">
+    <div className="h-full grid items-start gap-12">
       {/* Header */}
       <Header />
+
       {/* Main Content */}
-      <HomeContenair popupPhase1State={popupPhase1} handlePopupPhase1={handlePopupPhase1}  />
+      {view === "home" && (
+        <HomeContenair handleGrabTicket={handleGrabTicket} />
+      )}
 
-      {/* Popup Form  phase1*/}
-      {popupPhase1 && <PopupForme popupPhase1State={popupPhase1} handlePopupPhase1={handlePopupPhase1}  />}
-        {/* Popup  phase2*/}
+      {view === "form" && (
+        <PopupForme
+          handleFormClose={handleFormClose} // Close form goes to home
+          handleFormSave={handleFormSave} // Save form goes to ticket info
+        />
+      )}
 
-      {/* {popupPhase1 &&    <CheckTicketInfonContenair buttonTitle={buttonTitle} HeaderTitle={HeaderTitle} ParagraphDescrption={ParagraphDescrption}  />} */}
+      {view === "ticket" && (
+        <CheckTicketInfonContenair
+         buttonTitle={buttonTitle}
+          HeaderTitle={HeaderTitle} 
+          ParagraphDescrption={ParagraphDescrption}
+          handleTicketClose={handleTicketClose} // Close ticket goes to form
+          handleTicketDownload={handleTicketDownload} // Download ticket stays on ticket info
+          IconView={view}
+        />
+      )}
     </div>
   );
 };
