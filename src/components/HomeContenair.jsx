@@ -5,17 +5,16 @@ import Countdown from './countdown';
 
 
 
-const HomeContenair = ({ handleGrabTicket}) => {
+const HomeContenair = ({ handleGrabTicket, title, description, nbr_ticket}) => {
   return (
     <main className= " grid  h-full   text-center items-center">
         {/* Description Section */}
         <section className="w-full grid  pb-2  md:pb-4 md:gap-4   text-center ">
           <h1 className=" text-4xl lg:text-8xl font-extrabold text-center">
-            A phrase that grabs the attention of the visitor
+            {title}
           </h1>
           <p className="md:text-3xl">
-            Another phrase that explains and clarifies the context for those who
-            came in without knowing what this platform is for.
+            {description}
           </p>
         </section>
 
@@ -24,7 +23,7 @@ const HomeContenair = ({ handleGrabTicket}) => {
           <div className="w-full grid md:grid-cols-2 justify-center items-center bg-gray-300 md:pl-24 p-8 rounded-md">
             {/* Ticket Count */}
             <div>
-              <h1 className="font-bold text-8xl">250</h1>
+              <h1 className="font-bold text-8xl">{nbr_ticket}</h1>
               <span>Tickets remaining</span>
             </div>
 

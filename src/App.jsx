@@ -25,7 +25,6 @@ function App() {
 
   return (
     <div className='  h-screen  max-w-[1640px]    px-4 py-8   md:px-24 md:py-16    mx-auto overflow-y-hidden  bg-[#818181]'>
-   
       <RouterProvider router={router} />
     </div>
   )

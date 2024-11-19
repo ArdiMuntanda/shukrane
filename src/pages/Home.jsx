@@ -1,12 +1,14 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Header from "../components/Header";
 import Countdown from "../components/countdown";
 import PopupForme from "../components/PopupForme";
 import CheckTicketInfonContenair from "../components/CheckTicketInfonContenair";
 import HomeContenair from "../components/HomeContenair";
+import { supabase } from "../supabase/supabaseClient";
 
 const Home = () => {
- 
+    const [event, setEvent] = useState({})
+
   const buttonTitle= 'Download you ticket'
   const HeaderTitle="You just Got your ticket"
   const ParagraphDescrption="Another phrase that give explanation and clarify the context for those who came in without knowing what this plateform is for"
@@ -18,6 +20,13 @@ const Home = () => {
   const handleTicketClose = () => setView("form"); // Return to form on ticket close
   const handleTicketDownload = () => setView("home"); // Stay on ticket info after download
   
+  useEffect(() => {
+    supabase.from('events').select("*").limit(1).order("id",{ascending: false}).then(({data}) => {
+        setEvent(data[0]); 
+    }).catch((error) => {
+        console.log(error); 
+    })
+  }, [event.nbr_ticket])
 
   return (
     <div className="h-full grid items-start gap-12">
@@ -26,7 +35,7 @@ const Home = () => {
 
       {/* Main Content */}
       {view === "home" && (
-        <HomeContenair handleGrabTicket={handleGrabTicket} />
+        <HomeContenair handleGrabTicket={handleGrabTicket} title={event.slogan} description={event.description} nbr_ticket={event.nbr_ticket} />
       )}
 
       {view === "form" && (
