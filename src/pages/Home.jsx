@@ -17,6 +17,9 @@ const Home = () => {
   const handleFormSave = () => setView("ticket"); // Show ticket info after saving form
   const handleTicketClose = () => setView("form"); // Return to form on ticket close
   const handleTicketDownload = () => setView("home"); // Stay on ticket info after download
+  const handleModify=()=>{
+
+  }
   
 
   return (
@@ -44,6 +47,7 @@ const Home = () => {
           handleTicketClose={handleTicketClose} // Close ticket goes to form
           handleTicketDownload={handleTicketDownload} // Download ticket stays on ticket info
           IconView={view}
+          handleModify={handleModify}
         />
       )}
     </div>

@@ -4,10 +4,10 @@ import { BsQrCode } from "react-icons/bs";
 
 const TicketCard = () => {
   return (
-    <div className="flex justify-around items-center     bg-[#818181] rounded-md   h-40">
+    <div className="flex justify-around items-center     bg-[#818181] rounded-md   h-40 w-full">
       <div className=" text-5xl md:text-7xl text-white  p-1">
         {/* qr code */}
-       <BsQrCode />
+        <BsQrCode />
       </div>
       <div className="  ">
         <div className="">
@@ -21,19 +21,23 @@ const TicketCard = () => {
         </div>
       </div>
       <div className="  grid md:gap-3 ">
-       <div className=" grid justify-startw-full items-center">
-         <span className=" border-2 border-black text-center md:text-3xl font-bold">
-              15:30
-        </span>
+        <div className=" grid justify-startw-full items-center">
+          <span className=" border-2 border-black text-center md:text-3xl font-bold">
+            15:30
+          </span>
         </div>
-       <div className="flex items-center  text-wrap">
-        <span className="text-2xl"><FaLocationDot /></span>
-        <span className="text-xs md:text-base">The location  <br/>of the event here </span>
-       </div>
-       
+        <div className="flex items-center  text-wrap">
+          <span className="text-2xl">
+            <FaLocationDot />
+          </span>
+          <span className="text-xs md:text-base">
+            The location <br />
+            of the event here{" "}
+          </span>
+        </div>
       </div>
       <div className="flex justify-between h-full">
-        <div className="border-2 border-dashed  "/>
+        <div className="border-2 border-dashed  " />
         <h1 className="  flex items-center  rotate-[-90deg] text-xl md:text-3xl font-bold ">
           {/* ticket number */}
           252

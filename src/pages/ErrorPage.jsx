@@ -1,8 +1,14 @@
 import React from 'react'
 
+import { FcHome } from "react-icons/fc";
+import { TbArrowBigDownFilled } from "react-icons/tb";
+
 const ErrorPage = () => {
   return (
-    <div>ErrorPage</div>
+    <div className=' w-full bg-white h-[100vh] grid   justify-center '>
+     
+
+    </div>
   )
 }
 

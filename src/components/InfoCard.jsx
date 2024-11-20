@@ -1,8 +1,8 @@
 import React from "react";
 
-const InfoCard = () => {
+const InfoCard = ({ handleModify }) => {
   return (
-    <div className="  flex   gap-4 md:gap-16  px-4  md:px-0 ">
+    <div className="  grid  grid-cols-2  md:grid-cols-3   px-4 items-center md:px-0 ">
       {/* infos */}
       <div className="w-[115px] h-[142px] bg-[#818181] rounded-md">
         {/* photo */}
@@ -19,11 +19,21 @@ const InfoCard = () => {
           <p> Phone Number</p>
         </div>
 
-        <div className=" ">
-          {/* modify button */}
-          {/* <button className='px-4 py-1 bg-black text-white'> modify</button> */}
-        </div>
+       
       </div>
+
+      {handleModify && (
+          <div className=" col-span-2 md:col-span-1 text-center">
+            {/* modify button */}
+            <button
+              className="px-8 py-2 bg-black text-white rounded-md"
+              onClick={handleModify}
+            >
+             
+              modify
+            </button>
+          </div>
+        )}
     </div>
   );
 };

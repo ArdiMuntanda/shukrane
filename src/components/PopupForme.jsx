@@ -3,8 +3,7 @@ import Countdown from "./countdown";
 import { GrClose } from "react-icons/gr";
 import { MdPhotoCamera } from "react-icons/md";
 
-
-const PopupForme = ({ handleFormClose,handleFormSave}) => {
+const PopupForme = ({ handleFormClose, handleFormSave }) => {
   return (
     <main className="  bg-[#D9D9D9] absolute h-[100vh] w-full top-0 left-0  grid   md:bg-inherit md:relative md:h-full    md:px-24    md:items-center">
       <div className=" grid">
@@ -28,74 +27,84 @@ const PopupForme = ({ handleFormClose,handleFormSave}) => {
           </div>
 
           <form className="   grid md:grid-cols-2 gap-4 ">
-            <label htmlFor="file-upload" className=" flex justify-center items-center   ">
-              <span className="text-6xl h-40 w-40 md:h-full md:w-[80%]   bg-[#818181] rounded text-white flex items-center justify-center"> <MdPhotoCamera /> </span>
+            <label
+              htmlFor="file-upload"
+              className=" flex justify-center items-center   "
+            >
+              <span className="text-6xl h-40 w-40 md:h-full md:w-[80%]   bg-[#818181] rounded text-white flex items-center justify-center">
+                {" "}
+                <MdPhotoCamera />{" "}
+              </span>
               <input type="file" id="file-upload" className="hidden" />
             </label>
 
             <div className="grid  ">
-              
-                <label htmlFor="FirstName">
-                  <span>First Name</span>
+              <label htmlFor="FirstName">
+                <span>First Name</span>
                 <input
                   type="text"
                   name="FirstName"
                   id="FirstName"
                   className=" bg-[#818181] rounded py-2 w-full"
                 />
-                </label>
-             
-                <label htmlFor="LastName">
-                  <span>Last Name</span>
+              </label>
+
+              <label htmlFor="LastName">
+                <span>Last Name</span>
                 <input
                   type="text"
                   name="LastName"
                   id="LastName"
                   className=" bg-[#818181] rounded py-2 w-full"
                 />
+              </label>
+              <div>
+                {/* Main question label */}
+                <label className="block font-medium mb-2">
+                  How will you go to the concert location?
                 </label>
-                <div>
-  {/* Main question label */}
-  <label className="block font-medium mb-2">How will you go to the concert location?</label>
 
-  <div className="grid px-8">
-    {/* Radio Button 1 */}
-    <label className="flex gap-2 items-center">
-      <input 
-        type="radio" 
-        name="transportation" 
-        id="own-vehicle" 
-        value="own-vehicle" 
-      />
-      <small>I have my own vehicle</small>
-    </label>
-    
-    {/* Radio Button 2 */}
-    <label className="flex gap-2 items-center">
-      <input 
-        type="radio" 
-        name="transportation" 
-        id="concert-bus" 
-        value="concert-bus" 
-      />
-      <small>I need the concert bus</small>
-    </label>
-  </div>
-</div>
+                <div className="grid px-8">
+                  {/* Radio Button 1 */}
+                  <label className="flex gap-2 items-center">
+                    <input
+                      type="radio"
+                      name="transportation"
+                      id="own-vehicle"
+                      value="own-vehicle"
+                    />
+                    <small>I have my own vehicle</small>
+                  </label>
+
+                  {/* Radio Button 2 */}
+                  <label className="flex gap-2 items-center">
+                    <input
+                      type="radio"
+                      name="transportation"
+                      id="concert-bus"
+                      value="concert-bus"
+                    />
+                    <small>I need the concert bus</small>
+                  </label>
+                </div>
+              </div>
 
               <label htmlFor="PhoneNumber">
-                  <span>Phone Number</span>
+                <span>Phone Number</span>
                 <input
                   type="text"
                   name="PhoneNumber"
                   id="PhoneNumber"
                   className=" bg-[#818181] rounded py-2 w-full"
                 />
-                </label>
+              </label>
             </div>
 
             <div className=" md:col-span-2 flex justify-center items-center">
-              <button className="px-8 py-2 bg-black text-white rounded-md" onClick={handleFormSave}>
+              <button
+                className="px-8 py-2 bg-black text-white rounded-md"
+                onClick={handleFormSave}
+              >
                 Save
               </button>
             </div>

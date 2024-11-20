@@ -5,7 +5,7 @@ import { FaFacebookF,FaYoutube,FaSquareInstagram } from "react-icons/fa6";
 
 const Header = () => {
   return (
-    <div className="flex justify-between items-center  ">
+    <div className="flex justify-between items-center  relative ">
       {/* logo */}
       <div>
         <h1 className="h-10 w-10 rounded-full">Logo</h1> {/* You can replace this with an actual logo */}
