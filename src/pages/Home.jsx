@@ -4,6 +4,7 @@ import Countdown from "../components/countdown";
 import PopupForme from "../components/PopupForme";
 import CheckTicketInfonContenair from "../components/CheckTicketInfonContenair";
 import HomeContenair from "../components/HomeContenair";
+import PopupMoreInfo from "../components/PopupMoreInfo";
 
 const Home = () => {
  
@@ -17,19 +18,24 @@ const Home = () => {
   const handleFormSave = () => setView("ticket"); // Show ticket info after saving form
   const handleTicketClose = () => setView("form"); // Return to form on ticket close
   const handleTicketDownload = () => setView("home"); // Stay on ticket info after download
+  const handleMoreInfo=() => setView("MoreInfo"); // popup more info
+  const handleMoreInfoClose=() => setView("home"); //  close popup more info
+
   const handleModify=()=>{
 
   }
   
 
   return (
-    <div className="h-full grid items-start gap-12">
+    <div className="h-full grid ">
       {/* Header */}
-      <Header />
-
+    
       {/* Main Content */}
       {view === "home" && (
-        <HomeContenair handleGrabTicket={handleGrabTicket} />
+        <HomeContenair 
+        handleGrabTicket={handleGrabTicket}
+        handleMoreInfo={handleMoreInfo} //popup more info
+         />
       )}
 
       {view === "form" && (
@@ -38,7 +44,7 @@ const Home = () => {
           handleFormSave={handleFormSave} // Save form goes to ticket info
         />
       )}
-
+ 
       {view === "ticket" && (
         <CheckTicketInfonContenair
          buttonTitle={buttonTitle}
@@ -48,8 +54,14 @@ const Home = () => {
           handleTicketDownload={handleTicketDownload} // Download ticket stays on ticket info
           IconView={view}
           handleModify={handleModify}
+          // the ticket number must be dynamic
+          ticketNumber={123}
+          
         />
       )}
+      { view==="MoreInfo" && (<PopupMoreInfo  handleMoreInfoClose ={handleMoreInfoClose} />)
+
+      }
     </div>
   );
 };

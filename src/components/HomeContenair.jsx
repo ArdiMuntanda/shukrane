@@ -2,10 +2,11 @@ import React from 'react'
 import { HiTicket } from "react-icons/hi2";
 import { IoIosInformationCircle } from "react-icons/io";
 import Countdown from './countdown';
+import PropTypes from 'prop-types';
 
 
 
-const HomeContenair = ({ handleGrabTicket}) => {
+const HomeContenair = ({ handleGrabTicket,handleMoreInfo}) => {
   return (
     <main className= " grid  h-full   text-center items-center">
         {/* Description Section */}
@@ -22,9 +23,12 @@ const HomeContenair = ({ handleGrabTicket}) => {
         {/* Ticket Info Section */}
         <section className="w-full">
           <div className="w-full grid md:grid-cols-2 justify-center items-center bg-gray-300 md:pl-24 p-8 rounded-md">
-            {/* Ticket Count */}
-            <div>
-              <h1 className="font-bold text-8xl">250</h1>
+          
+            <div className='text-center'>
+              <h1 className="font-bold text-8xl">
+                250  
+                 {/* Ticket remaining */}
+                </h1>
               <span>Tickets remaining</span>
             </div>
 
@@ -39,7 +43,7 @@ const HomeContenair = ({ handleGrabTicket}) => {
               <article className="grid grid-cols-1 md:grid-cols-2 gap-4 md:order-2 order-first">
                 <button
                   className="py-2 flex justify-evenly items-center bg-black text-white"
-                  aria-label="More information"
+                  onClick={handleMoreInfo}
                 >
                   <span className="text-3xl">
                     <IoIosInformationCircle />
@@ -61,11 +65,14 @@ const HomeContenair = ({ handleGrabTicket}) => {
           </div>
 
           {/* Countdown Timer */}
-          <Countdown initialHours={1} initialMinutes={30} />
+          <Countdown  />
         </section>
       </main>
 
   )
+}
+HomeContenair.prototype={
+  RemainingTicket:PropTypes.number
 }
 
 export default HomeContenair

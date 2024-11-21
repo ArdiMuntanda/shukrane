@@ -30,7 +30,7 @@ const CheckTicketInfonContenair = ({ buttonTitle, ...rest }) => {
 
           <InfoCard  handleModify={rest.handleModify}/>
 
-          <TicketCard />
+          <TicketCard ticketNumber={rest.ticketNumber} />
 
           <div className="flex justify-center items-center">
 

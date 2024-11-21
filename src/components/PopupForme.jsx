@@ -32,10 +32,13 @@ const PopupForme = ({ handleFormClose, handleFormSave }) => {
               className=" flex justify-center items-center   "
             >
               <span className="text-6xl h-40 w-40 md:h-full md:w-[80%]   bg-[#818181] rounded text-white flex items-center justify-center">
-                {" "}
+             
                 <MdPhotoCamera />{" "}
               </span>
-              <input type="file" id="file-upload" className="hidden" />
+              <input type="file" 
+              id="file-upload" 
+              name="file-upload"
+              className="hidden" />
             </label>
 
             <div className="grid  ">
@@ -45,7 +48,7 @@ const PopupForme = ({ handleFormClose, handleFormSave }) => {
                   type="text"
                   name="FirstName"
                   id="FirstName"
-                  className=" bg-[#818181] rounded py-2 w-full"
+                  className=" bg-[#818181] rounded p-2 w-full text-white"
                 />
               </label>
 
@@ -55,7 +58,7 @@ const PopupForme = ({ handleFormClose, handleFormSave }) => {
                   type="text"
                   name="LastName"
                   id="LastName"
-                  className=" bg-[#818181] rounded py-2 w-full"
+                   className=" bg-[#818181] rounded p-2 w-full text-white"
                 />
               </label>
               <div>
@@ -72,6 +75,7 @@ const PopupForme = ({ handleFormClose, handleFormSave }) => {
                       name="transportation"
                       id="own-vehicle"
                       value="own-vehicle"
+                      className="text-white px-1"
                     />
                     <small>I have my own vehicle</small>
                   </label>
@@ -83,6 +87,7 @@ const PopupForme = ({ handleFormClose, handleFormSave }) => {
                       name="transportation"
                       id="concert-bus"
                       value="concert-bus"
+                       className="text-white px-1"
                     />
                     <small>I need the concert bus</small>
                   </label>
@@ -95,7 +100,8 @@ const PopupForme = ({ handleFormClose, handleFormSave }) => {
                   type="text"
                   name="PhoneNumber"
                   id="PhoneNumber"
-                  className=" bg-[#818181] rounded py-2 w-full"
+                  className=" bg-[#818181] rounded p-2 w-full text-white"
+                 
                 />
               </label>
             </div>
@@ -112,7 +118,7 @@ const PopupForme = ({ handleFormClose, handleFormSave }) => {
         </section>
 
         <div className="hidden md:block">
-          <Countdown initialHours={1} initialMinutes={30} />
+          <Countdown  />
         </div>
       </div>
     </main>

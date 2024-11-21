@@ -2,7 +2,7 @@ import React from "react";
 import { FaLocationDot } from "react-icons/fa6";
 import { BsQrCode } from "react-icons/bs";
 
-const TicketCard = () => {
+const TicketCard = ({ticketNumber}) => {
   return (
     <div className="flex justify-around items-center     bg-[#818181] rounded-md   h-40 w-full">
       <div className=" text-5xl md:text-7xl text-white  p-1">
@@ -40,7 +40,8 @@ const TicketCard = () => {
         <div className="border-2 border-dashed  " />
         <h1 className="  flex items-center  rotate-[-90deg] text-xl md:text-3xl font-bold ">
           {/* ticket number */}
-          252
+          
+          {ticketNumber}
         </h1>
       </div>
     </div>
