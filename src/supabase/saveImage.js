@@ -1,8 +1,11 @@
 import { supabase } from "./supabaseClient";
+const uri = import.meta.env.VITE_SUPABASE_URL
 
-export default async function uploadImage (owner_id,file) {
+export async function uploadImage (owner_id,file) {
     const format = file.type.split('/')[1];
+    console.log(format)
     const path = "public/owner_"+owner_id+'.'+format; 
+    console.log(path)
     const { data, error } = await supabase.storage
   .from('shukran_pictures')
   .upload(path, file); 
@@ -18,7 +21,7 @@ export default async function uploadImage (owner_id,file) {
     console.log(data)
     return {
         status: true, 
-        data: import.meta.env.VITE_SUPABASE_URL+"/storage/v1/object/" +path, 
+        data: uri+"/storage/v1/object/public/" +data.fullPath, 
         error: null
     }
   }

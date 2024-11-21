@@ -21,12 +21,22 @@ function App() {
         element: <TicketCheck />,
         errorElement: <ErrorPage />,
     },
-]);
+],
+{
+  future: {
+    v7_skipActionErrorRevalidation: true,
+    v7_relativeSplatPath: true,
+    v7_fetcherPersist: true,v7_normalizeFormMethod: true,
+    v7_partialHydration: true,
+  }
+});
 
   return (
-    <div className='  h-screen  max-w-[1640px]    px-4 py-8   md:px-24 md:py-16    mx-auto overflow-y-hidden  bg-[#818181]'>
-      <RouterProvider router={router} />
-    </div>
+    <main className='w-[100vw] h-[100vh] overflow-hidden bg-slate-200'>
+      <RouterProvider future={{
+    v7_startTransition: true, v7_relativeSplatPath: true, v7_fetcherPersist: true, v7_normalizeFormMethod: true, v7_partialHydration: true,
+  }} router={router} />
+    </main>
   )
 }
 

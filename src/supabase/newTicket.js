@@ -1,11 +1,10 @@
-import PropTypes, { bool } from "prop-types";
 import { supabase } from "./supabaseClient";
 import generateTicketNbr from "../utils/generateTicketNbr";
 
-export default async function newTicket(event_id, bus, state, owner, ticketRank) {
+export async function newTicket(event_id, bus, state, owner, ticketRank) {
     // create the ticket 
     const ticketNbr = generateTicketNbr(); 
-    const qrCode = "https://api.qrserver.com/v1/create-qr-code/?size=150x150&format=svg&data="+ticketNbr+ticketRank; 
+    const qrCode = "https://api.qrserver.com/v1/create-qr-code/?size=150x150&format=svg&data="+ticketNbr.toString()+ticketRank.toString(); 
 
     const { data, error } = await supabase
   .from('tickets')

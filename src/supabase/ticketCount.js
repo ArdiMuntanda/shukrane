@@ -10,8 +10,9 @@ export  async function updateTicketCount(event_id) {
             error: error
         }
       } else {
-        if (data > 0) {
-            const newNbr = await supabase.from('events').update({nbr_ticket: data-1}).eq('id', event_id).select();
+        console.log(data)
+        if (data[0].nbr_ticket > 0) {
+            const newNbr = await supabase.from('events').update({nbr_ticket: data[0].nbr_ticket-1}).eq('id', event_id).select();
             if (newNbr.error) {
                 console.log(newNbr.error); 
                 return {
@@ -23,7 +24,7 @@ export  async function updateTicketCount(event_id) {
                 console.log(data)
                 return {
                     status: true, 
-                    data: newNbr.data, 
+                    data: newNbr.data[0], 
                     error: null
                 }
             }

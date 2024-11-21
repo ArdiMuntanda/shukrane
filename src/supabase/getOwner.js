@@ -1,7 +1,7 @@
 import { supabase } from "./supabaseClient";
 
 export default async function getOwner (id) {
-    const {data, error} = await supabase.from('owner').select('*').eq('id',id); 
+    const {data, error} = await supabase.from('owners').select('*').eq('id',id); 
     if (error) {
         console.log(error); 
         return {
@@ -10,10 +10,9 @@ export default async function getOwner (id) {
             error: error
         }
       } else {
-        console.log(data)
         return {
             status: true, 
-            data: data, 
+            data: data[0], 
             error: null
         }
       }

@@ -1,6 +1,6 @@
 import { supabase } from "./supabaseClient";
 
-export default async function createOwner (firstName, lastName, photo, tel) {
+export async function createOwner (firstName, lastName, photo, tel) {
     
     const { data, error } = await supabase
     .from('owners')
@@ -17,10 +17,10 @@ export default async function createOwner (firstName, lastName, photo, tel) {
             error: error
         }
       } else {
-        console.log(data)
+        console.log(data[0])
         return {
             status: true, 
-            data: data, 
+            data: data[0], 
             error: null
         }
       }
