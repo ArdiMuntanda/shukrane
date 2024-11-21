@@ -1,10 +1,9 @@
 import PropTypes from 'prop-types'
-import React from 'react'
+import React from 'react'; 
 import { MdDownload } from 'react-icons/md'
 import Button from './Button'
 
 function TicketDownload({owner, ticket, event}) {
-    console.log(ticket)
     return <>
 
         <div className="text-center">
