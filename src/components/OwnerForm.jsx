@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { MdPhotoCamera, MdSave } from "react-icons/md";
+import React, { useEffect, useState } from "react";
+import { MdEdit, MdPhotoCamera, MdSave } from "react-icons/md";
 import Button from "./Button";
 import {createOwner} from "../supabase/newOwner";
 import PropTypes from "prop-types";
@@ -16,7 +16,13 @@ const OwnerForm = ({event_id, remainingTicket, ownerSetter, ticketSetter}) => {
     bus: false,  
     photo: "", 
     tel: ""
-  })
+  }); 
+
+  useEffect(() => {
+    ownerSetter(null)
+    ticketSetter(null)
+  }, [])
+  const [imagePreview, setImagePreview] = useState(null);
 
  async function handleSave(e) {
     e.preventDefault(); 
@@ -67,6 +73,14 @@ const OwnerForm = ({event_id, remainingTicket, ownerSetter, ticketSetter}) => {
 
   function onFileChange(e) {
     console.log(e.target.files[0])
+    const file = e.target.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+            setImagePreview(reader.result);
+        };
+        reader.readAsDataURL(file);
+    }
     setOwner(prev => {
       return {
         ...prev, 
@@ -76,24 +90,35 @@ const OwnerForm = ({event_id, remainingTicket, ownerSetter, ticketSetter}) => {
   }
 
   return (<>
-
-          <div className="text-center">
-            <h1 className=" text-4xl md:text-5xl font-bold mt-4 mb-6">Get Your Ticket</h1>
-            <p className="md:text-2xl">
+          
+          <div className="text-center md:w-[80%] m-auto mb-6">
+            <h1 className=" text-4xl md:text-3xl font-bold mt-4 mb-3">Get Your Ticket</h1>
+            <p className="md:text-lg">
               Another phrase that give explanation and clarify the context for
               those who came in without knowing what this plateform is for
             </p>
           </div>
 
-          <form className="    " encType="multipart/form-data" >
-            <label htmlFor="file-upload" className=" flex justify-center items-center   ">
-              <span className="text-6xl h-40 w-40  bg-[#818181] rounded text-white flex items-center justify-center my-10"> 
-                <MdPhotoCamera /> 
-              </span>
-              <input type="file" id="file-upload" className="hidden" onChange={onFileChange} />
-            </label>
+          <form className="md:flex md:items-start    " encType="multipart/form-data" >
+          <section className="md:w-[55%] mb-4 ">
+            <label htmlFor="file-upload" className=" flex justify-center items-center   bg-[#818181] rounded text-white  mt-10 mb-2 text-6xl h-48 w-40 md:w-[65%] md:h-[70%] m-auto cursor-pointer overflow-hidden relative">
+                {imagePreview ? <><img src={imagePreview} alt="ticket owner photo" className="w-[100%]"/>
+                <div className="bg-white text-black absolute bottom-3 right-3 rounded-full shadow-md p-2 opacity-80 hover:opacity-1">
 
-            <div className="  ">
+                  <MdEdit size={24}/>
+                </div>
+                </>
+                
+                :<MdPhotoCamera />}
+                 
+
+              <input type="file" id="file-upload" className="hidden" onChange={onFileChange} required />
+            </label>
+            <h3 className="text-center w-[90%] m-auto">
+              <label htmlFor="file-upload" className="cursor-pointer text-sm">Une Photo claire permettant de vous identifier</label></h3>
+          </section>
+          <section className="m-auto">
+            <div className=" m-auto ">
               
                 <label htmlFor="firstName">
                   First name
@@ -104,6 +129,7 @@ const OwnerForm = ({event_id, remainingTicket, ownerSetter, ticketSetter}) => {
                   id="firstName"
                   className=" bg-[#818181] rounded py-2 w-full mb-4"
                   value={owner.firstName} onChange={onFormChange}
+                  required
                 />
              
                 <label htmlFor="lastName">Last Name</label>
@@ -112,7 +138,7 @@ const OwnerForm = ({event_id, remainingTicket, ownerSetter, ticketSetter}) => {
                   name="lastName"
                   id="lastName"
                   className=" bg-[#818181] rounded py-2 w-full mb-4"
-                  value={owner.lastName} onChange={onFormChange}
+                  value={owner.lastName} onChange={onFormChange} required
                 />
                 
                 <div className="mb-4">
@@ -151,10 +177,13 @@ const OwnerForm = ({event_id, remainingTicket, ownerSetter, ticketSetter}) => {
                 />
             </div>
 
+          </section>
+
+
+          </form>
             <div className=" flex justify-center ">
               <Button text="save" variant="filled" color="black" iconComponent={<MdSave />} action={handleSave} />
             </div> 
-          </form>
 
   
           </>

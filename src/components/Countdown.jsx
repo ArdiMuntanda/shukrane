@@ -63,7 +63,7 @@ const Countdown = ({ date }) => {
 
     return (
        today &&
-        <section className='flex items-center justify-center bg-black text-white w-[40%] m-auto py-1.5 px-4 text-center'>
+        <section className='flex items-center justify-center bg-black text-white w-[40%] md:w-[20%] m-auto py-1.5 px-4 text-center'>
             <div className='mr-2'>
               <BsAlarmFill size="24px" color='white'/>
             </div>
