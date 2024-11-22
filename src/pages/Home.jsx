@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Header from "../components/Header";
 import Countdown from "../components/countdown";
 import OwnerForm from "../components/OwnerForm";
@@ -12,13 +12,15 @@ import getTicketFromCode from "../supabase/extractTicketCode";
 import getOwner from "../supabase/getOwner";
 
 
-const Home = () => {
+const Home = () => { 
     const [event, setEvent] = useState({}); 
     const [popUp, setPopup] = useState(false); 
     const [owner, setOwner] = useState(null); 
-    const [ticket, setTicket] = useState(null); 
+    const [ticket, setTicket] = useState(null);
   
   useEffect(() => {
+    
+
     supabase.from('events').select("*").limit(1).order("id",{ascending: false}).then(({data}) => {
         setEvent(data[0]); 
     }).catch((error) => {
@@ -50,6 +52,8 @@ const Home = () => {
 
                 </div>
             </div>
+
+            <Countdown date="2024-11-20"  />
         </section>
         <PopUp isOpen={popUp} trigger={setPopup} >
             {

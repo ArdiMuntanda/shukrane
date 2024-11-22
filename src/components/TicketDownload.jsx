@@ -1,9 +1,33 @@
+import React, { useRef } from 'react'; 
 import PropTypes from 'prop-types'
-import React from 'react'; 
 import { MdDownload } from 'react-icons/md'
 import Button from './Button'
+import { jsPDF } from "jspdf";
+import html2canvas from "html2canvas";
+import extractDate from '../utils/dateFormat';
 
 function TicketDownload({owner, ticket, event}) {
+    const pageRef = useRef();
+
+    const handleDownloadPDF = async () => {
+        const element = pageRef.current;
+        const canvas = await html2canvas(element, {useCORS: true});
+        const imgData = canvas.toDataURL("image/png");
+
+        const pdf = new jsPDF({
+            orientation: "portrait",
+            unit: "mm",
+            format: "a4",
+        });
+
+        const pdfWidth = pdf.internal.pageSize.getWidth();
+        const pdfHeight = (canvas.height * pdfWidth) / canvas.width;
+
+        pdf.addImage(imgData, "PNG", 0, 0, pdfWidth, pdfHeight);
+        pdf.save("page.pdf");
+    };
+
+
     return <>
 
         <div className="text-center">
@@ -19,7 +43,7 @@ function TicketDownload({owner, ticket, event}) {
                 <li className='text-lg'>{owner.tel}</li>
             </ul>
           </section>
-          <section className='flex items-center justify-between bg-gray-500 rounded-lg my-8'>
+          <section ref={pageRef} className='flex items-center justify-between bg-gray-500 rounded-lg my-8'>
             <div className='flex justify-between items-center border-r-2 border-dashed py-3 px-2'>
                 <div className='bg-white rounded  p-2'>
                     <img src={ticket.qr} alt="ticket qr code" className='w-[100%]'/>
@@ -30,7 +54,7 @@ function TicketDownload({owner, ticket, event}) {
                     <li>{owner.tel}</li>
                 </ul>
                 <aside>
-                    <div>{event.date}</div>
+                    <div>{extractDate(event?.date)}</div>
                     <div>location</div>
                 </aside>
 
@@ -40,7 +64,7 @@ function TicketDownload({owner, ticket, event}) {
             </div>
           </section>
           <div className='my-6 w-[100%] flex justify-around'>
-            <Button text="save" variant="filled" color="black" iconComponent={<MdDownload />} />
+            <Button text="Download" variant="filled" color="black" iconComponent={<MdDownload />} action={handleDownloadPDF} />
 
           </div>
 
