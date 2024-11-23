@@ -15,6 +15,7 @@ const Home = () => {
     const [popUp, setPopup] = useState(false); 
     const [owner, setOwner] = useState(null); 
     const [ticket, setTicket] = useState(null);
+    const [hideButtons, setHideButtons] = useState(false);
   
   useEffect(() => {
     
@@ -29,7 +30,7 @@ const Home = () => {
   return (
     <>
         <Header />
-        <section className="mb-[5%] md:mt-[15%] absolute bottom-10">
+        <section className="mb-[5%] md:mt-[15%] absolute bottom-10 w-[100%]">
             <div className="text-center w-[90%] md:w-[60%] m-auto mt-[10%] md:mt-[10%] ">
                 <h1 className="text-3xl md:text-5xl font-extrabold mb-4  m-auto">{event.slogan}</h1>
                 <p className="text-lg md:text-xl">{event.description}</p>
@@ -40,17 +41,27 @@ const Home = () => {
                     <p >Tickets remaining</p>
                 </div>
                 <div className="flex flex-col items-center">
-                    <Button text="Grab Your Ticket" variant="filled" action={() => setPopup(true)} iconComponent={<BsFillTicketPerforatedFill />}  color="black" />
+                
+                    {!hideButtons ? <>
+                        <p>Tickets are free, but the places are limited</p>
+                        <Button text="Grab Your Ticket" variant="filled" action={() => setPopup(true)} iconComponent={<BsFillTicketPerforatedFill />}  color="black" />
+    
+                    </>
+                    
+                    : <p>
+                        Ticket will be available on <strong>{new Date(event.date).toDateString()}</strong> 
+                    </p>
 
+
+                    }
                     <Button text="Get More Info" variant="filled" action={() => setPopup(true)} iconComponent={<MdInfo />} color="black"/>
-                    <p>Tickets are free, but the places are limited</p>
-                </div>
+                    </div>
                 <div>
 
                 </div>
             </div>
 
-            <Countdown date="2024-11-20"  />
+            {!hideButtons && <Countdown date={event?.date}  hideButtons={setHideButtons}/>}
         </section>
         <PopUp isOpen={popUp} trigger={setPopup} >
             {

@@ -1,9 +1,10 @@
 import PropTypes from 'prop-types';
 import React, { useState, useEffect } from 'react';
 import { BsAlarmFill } from 'react-icons/bs';
+import  "../app.css"
 
-const Countdown = ({ date }) => {
-  const [today, setToday] = useState(false) 
+const Countdown = ({ date, hideButtons }) => {
+  const [today, setToday] = useState(false); 
   // Parse the input date and set it to start from midnight
   const midnight = new Date(date);
   midnight.setHours(0, 0, 0, 0);
@@ -39,8 +40,10 @@ const Countdown = ({ date }) => {
       if (difference > 0) {
         clearInterval(timer); 
         setToday(false);
+        hideButtons(true)
       } else if (difference <= 0) {
         setToday(true);
+        hideButtons(false)
       }
     }, 1000);
 
@@ -62,12 +65,12 @@ const Countdown = ({ date }) => {
 
 
     return (
-       today &&
+       today != "undefinde" &&
         <section className='flex items-center justify-center bg-black text-white w-[40%] md:w-[20%] m-auto py-1.5 px-4 text-center'>
-            <div className='mr-2'>
+            <div className={`mr-2`} id='tic-tac'>
               <BsAlarmFill size="24px" color='white'/>
             </div>
-            <h3>
+            <h3 className='text-lg md:text-2xl font-bold'>
                 {timeLeft > 0 ? formatTime(timeLeft) : "Time's up!"}
             </h3>
         </section>
@@ -75,7 +78,8 @@ const Countdown = ({ date }) => {
 }
 
 Countdown.propTypes = {
-  date: PropTypes.string.isRequired
+  date: PropTypes.string, 
+  hideButtons: PropTypes.func
 }
 
 export default Countdown;
