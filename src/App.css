@@ -1,0 +1,17 @@
+#tic-tac {
+    animation: flicker 1s linear infinite ;
+}
+@keyframes flicker {
+    0% {
+        opacity: 0;
+    }
+    50% {
+        opacity: 0;
+    }
+    60% {
+        opacity: 100;
+    }
+    100% {
+        opacity: 100;
+    }
+}

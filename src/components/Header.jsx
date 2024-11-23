@@ -5,19 +5,15 @@ import { FaFacebookF,FaYoutube,FaSquareInstagram } from "react-icons/fa6";
 
 const Header = () => {
   return (
-    <div className="flex justify-between items-center  relative ">
-      {/* logo */}
-      <div className=" flex items-center">
-        <Link to="/"  className=" h-10 w-10  md:h-16 md:w-16  bg-[#D9D9D9] rounded-full"></Link> {/* You can replace this with an actual logo */}
-      </div>
+    <header className="flex justify-between items-center  py-4">
+        <h1 className="text-2xl md:text-3xl font-extrabold mx-4">SHUKRAN</h1> 
 
-      {/* navigation */}
-      <ul className="flex space-x-4 md:space-x-12 items-center">
-        <li className="w-10 h-10 bg-[#D9D9D9] rounded-full flex justify-center items-center text-2xl hover:scale-[1.1]"><FaFacebookF /></li>
-        <li className="w-10 h-10 bg-[#D9D9D9] rounded-full flex justify-center items-center text-2xl hover:scale-[1.1]"><FaYoutube /></li>
-        <li className="w-10 h-10 bg-[#D9D9D9] rounded-full flex justify-center items-center text-2xl hover:scale-[1.1]"><FaSquareInstagram /></li>
+      <ul className="flex justify-between w-[40%] md:w-[15%] mx-4">
+        <li className="w-10 h-10 bg-white shadow-md rounded-full flex justify-center items-center text-2xl"><FaFacebookF /></li>
+        <li className="w-10 h-10 bg-white shadow-md rounded-full flex justify-center items-center text-2xl"><FaYoutube /></li>
+        <li className="w-10 h-10 bg-white shadow-md rounded-full flex justify-center items-center text-2xl"><FaSquareInstagram /></li>
       </ul>
-    </div>
+    </header>
   );
 };
 
