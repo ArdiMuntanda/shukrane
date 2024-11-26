@@ -7,9 +7,10 @@ import getOwner from '../supabase/getOwner'
 import { MdDownload } from 'react-icons/md'
 import { supabase } from '../supabase/supabaseClient'
 import extractDate from '../utils/dateFormat'
+import { MutatingDots } from 'react-loader-spinner'
 
 const TicketCheck = () => {
-
+    const [loading, setLoading] = useState(false);
   const [ticket, setTicket] = useState(); 
   const [owner, setOwner] = useState(); 
   const {ticketNumber} = useParams();
@@ -18,6 +19,7 @@ const TicketCheck = () => {
   const [ticketRank, setTicketRank] = useState()
 
   useEffect(() => {
+    setLoading(true); 
     getTicketFromCode(ticketNumber).then((res) => {
         if (!res.status) {
             console.log(res.error)
@@ -39,6 +41,7 @@ const TicketCheck = () => {
                 } else {
                     setOwner(result.data); 
                 }
+                setLoading(false)
             })
         }
     })
@@ -46,6 +49,16 @@ const TicketCheck = () => {
 
   return (<>
         <Header />
+        {loading ? <MutatingDots
+            visible={true}
+            height="100"
+            width="100"
+            color="#000"
+            secondaryColor="#000"
+            radius="12.5"
+            ariaLabel="mutating-dots-loading"
+            wrapperClass="m-auto w-[100%] h-[100vh] flex justify-center items-center"
+            /> : <>
         <div className="text-center h-[100%] overflow-auto pb-14">
           <h1 className=" text-3xl md:text-4xl font-bold mt-4 mb-6">Ticket information</h1>
           <section>
@@ -82,6 +95,7 @@ const TicketCheck = () => {
 
 
         </div>
+        </>}
     </>
   )
 }

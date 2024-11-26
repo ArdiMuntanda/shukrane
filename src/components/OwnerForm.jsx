@@ -6,10 +6,12 @@ import PropTypes from "prop-types";
 import {uploadImage} from "../supabase/saveImage";
 import {newTicket} from "../supabase/newTicket";
 import { updateTicketCount } from "../supabase/ticketCount";
+import { MutatingDots } from "react-loader-spinner";
 
 
 
 const OwnerForm = ({event_id, remainingTicket, ownerSetter, ticketSetter}) => {
+  const [loading, setLoading] = useState(false);
   const [owner, setOwner] = useState({
     firstName: "", 
     lastName: "", 
@@ -26,6 +28,7 @@ const OwnerForm = ({event_id, remainingTicket, ownerSetter, ticketSetter}) => {
 
  async function handleSave(e) {
     e.preventDefault(); 
+    setLoading(true); 
     const image = await uploadImage(remainingTicket, owner.photo); 
 
     if (image.status) {
@@ -41,6 +44,7 @@ const OwnerForm = ({event_id, remainingTicket, ownerSetter, ticketSetter}) => {
               console.log(count.data[0])
               ticketSetter(ticket.data[0]); 
               ownerSetter(tOwner.data); 
+              setLoading(false)
             } else {
               console.log(count.error)
             }
@@ -55,7 +59,7 @@ const OwnerForm = ({event_id, remainingTicket, ownerSetter, ticketSetter}) => {
     } else {
       console.log(image.error)
     }
-    
+  
     
     
     
@@ -109,7 +113,7 @@ const OwnerForm = ({event_id, remainingTicket, ownerSetter, ticketSetter}) => {
                 </div>
                 </>
                 
-                :<MdPhotoCamera />}
+                :<MdPhotoCamera className="my-24"/>}
                  
 
               <input type="file" id="file-upload" className="hidden" onChange={onFileChange} required />
@@ -182,7 +186,15 @@ const OwnerForm = ({event_id, remainingTicket, ownerSetter, ticketSetter}) => {
 
           </form>
             <div className=" flex justify-center ">
-              <Button text="save" variant="filled" color="black" iconComponent={<MdSave />} action={handleSave} />
+              <Button text="save" variant="filled" color="black" iconComponent={!loading ? <MdSave /> : <MutatingDots
+            visible={true}
+            height="100"
+            width="100"
+            color="#fff"
+            secondaryColor="#fff"
+            radius="12.5"
+            ariaLabel="mutating-dots-loading"
+            />} action={handleSave} />
             </div> 
 
   

@@ -8,9 +8,11 @@ import PopUp from "../components/Popup";
 import { BsFillTicketPerforatedFill } from "react-icons/bs";
 import { MdInfo } from "react-icons/md";
 import TicketDownload from "../components/TicketDownload";
+import { MutatingDots } from "react-loader-spinner";
 
 
 const Home = () => { 
+    const [loading, setLoading] = useState(false);
     const [event, setEvent] = useState({}); 
     const [popUp, setPopup] = useState(false); 
     const [owner, setOwner] = useState(null); 
@@ -18,10 +20,11 @@ const Home = () => {
     const [hideButtons, setHideButtons] = useState(false);
   
   useEffect(() => {
-    
+    setLoading(true); 
 
     supabase.from('events').select("*").limit(1).order("id",{ascending: false}).then(({data}) => {
         setEvent(data[0]); 
+        setLoading(false)
     }).catch((error) => {
         console.log(error); 
     })
@@ -30,12 +33,24 @@ const Home = () => {
   return (
     <>
         <Header />
-        <section className="mb-[5%] md:mt-[15%] absolute bottom-10 w-[100%]">
+        
+            {loading ? <MutatingDots
+            visible={true}
+            height="100"
+            width="100"
+            color="#000"
+            secondaryColor="#000"
+            radius="12.5"
+            ariaLabel="mutating-dots-loading"
+            wrapperClass="m-auto w-[100%] h-[100vh] flex justify-center items-center"
+            /> : <>
+            <section className="mb-[5%] md:mt-[15%] absolute bottom-10 w-[100%]">
             <div className="text-center w-[90%] md:w-[60%] m-auto mt-[10%] md:mt-[10%] ">
                 <h1 className="text-3xl md:text-5xl font-extrabold mb-4  m-auto">{event.slogan}</h1>
                 <p className="text-lg md:text-xl">{event.description}</p>
             </div>
             <div className="w-[90%] md:w-[60%] m-auto flex flex-col items-center rounded bg-white py-3 mt-10 shadow-md md:flex-row md:justify-around" >
+                
                 <div className="md:w-[50%] md:text-center">
                     <h2 className="font-extrabold text-4xl md:text-7xl text-center">{event.nbr_ticket}</h2>
                     <p >Tickets remaining</p>
@@ -43,7 +58,7 @@ const Home = () => {
                 <div className="flex flex-col items-center">
                 
                     {!hideButtons ? <>
-                        <p>Tickets are free, but the places are limited</p>
+                        <p className="text-center">Tickets are free, but the places are limited</p>
                         <Button text="Grab Your Ticket" variant="filled" action={() => setPopup(true)} iconComponent={<BsFillTicketPerforatedFill />}  color="black" />
     
                     </>
@@ -59,10 +74,12 @@ const Home = () => {
                 <div>
 
                 </div>
+                
             </div>
 
             {!hideButtons && <Countdown date={event?.date}  hideButtons={setHideButtons}/>}
         </section>
+        </>}
         <PopUp isOpen={popUp} trigger={setPopup} >
             {
             !owner && !ticket 
@@ -72,6 +89,7 @@ const Home = () => {
             :<TicketDownload event={event} ticket={ticket} owner={owner} /> } 
 
         </PopUp>
+        
     
     </>
   );
