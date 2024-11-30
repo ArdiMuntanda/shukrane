@@ -6,7 +6,6 @@ import {
 import Home from './pages/Home';
 import TicketCheck from './pages/TicketCheck';
 import ErrorPage from './pages/ErrorPage';
-import Header from './components/Header';
 
 function App() {
 
