@@ -131,9 +131,10 @@ const OwnerForm = ({event_id, remainingTicket, ownerSetter, ticketSetter}) => {
                   type="text"
                   name="firstName"
                   id="firstName"
-                  className=" bg-[#818181] rounded py-2 w-full mb-4"
+                  className=" bg-transparent border-solid border  border-gray-500 px-4  rounded py-2 w-full mb-4"
                   value={owner.firstName} onChange={onFormChange}
                   required
+                  placeholder="Your First Name"
                 />
              
                 <label htmlFor="lastName">Last Name</label>
@@ -141,8 +142,9 @@ const OwnerForm = ({event_id, remainingTicket, ownerSetter, ticketSetter}) => {
                   type="text"
                   name="lastName"
                   id="lastName"
-                  className=" bg-[#818181] rounded py-2 w-full mb-4"
+                  className=" bg-transparent border-solid border  border-gray-500 px-4 rounded py-2 w-full mb-4"
                   value={owner.lastName} onChange={onFormChange} required
+                  placeholder="Your Last Name"
                 />
                 
                 <div className="mb-4">
@@ -176,8 +178,9 @@ const OwnerForm = ({event_id, remainingTicket, ownerSetter, ticketSetter}) => {
                   type="text"
                   name="tel"
                   id="tel"
-                  className=" bg-[#818181] rounded py-2 w-full mb-4"
+                  className=" bg-transparent border-solid border  border-gray-500 px-4 rounded py-2 w-full mb-4"
                   value={owner.tel} onChange={onFormChange}
+                  placeholder="Your Phone Number"
                 />
             </div>
 
@@ -186,7 +189,7 @@ const OwnerForm = ({event_id, remainingTicket, ownerSetter, ticketSetter}) => {
 
           </form>
             <div className=" flex justify-center ">
-              <Button text="save" variant="filled" color="black" iconComponent={!loading ? <MdSave /> : <MutatingDots
+              <Button text="save" variant="filled" color="#754FA0" iconComponent={!loading ? <MdSave /> : <MutatingDots
             visible={true}
             height="100"
             width="100"

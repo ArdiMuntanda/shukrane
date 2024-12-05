@@ -4,8 +4,14 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
-  theme: {                                                                                            
-    extend: {},
+  theme: {
+    extend: {
+      colors: {
+      'sk-yellow':'#FFAF00',
+      'sk-violet':'#754FA0',
+      'sk-red':'#FF004F',
+      }
+    },
   },
   plugins: [],
 }

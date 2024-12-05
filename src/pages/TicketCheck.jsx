@@ -54,13 +54,13 @@ const TicketCheck = () => {
             visible={true}
             height="100"
             width="100"
-            color="#000"
-            secondaryColor="#000"
+            color="#fff"
+            secondaryColor="#fff"
             radius="12.5"
             ariaLabel="mutating-dots-loading"
             wrapperClass="m-auto w-[100%] h-[100vh] flex justify-center items-center"
             /> : <>
-        <div className="text-center h-[100%] overflow-auto pb-14">
+        <div className="text-center  overflow-auto py-8 absolute md:w-[70%] w-[100%] ml-[50%] -translate-x-[50%] mt-24 h-[80%] rounded z-100 bg-white">
           <h1 className=" text-3xl md:text-4xl font-bold mt-4 mb-6">Ticket information</h1>
           <section>
             <img src={owner?.photo} alt={owner?.firstname} className='h-40 w-40 rounded m-auto my-2'/>

@@ -66,7 +66,7 @@ const Countdown = ({ date, hideButtons }) => {
 
     return (
        today != "undefinde" &&
-        <section className='flex items-center justify-center bg-black text-white w-[40%] md:w-[25%] m-auto py-1.5 px-4 text-center'>
+        <section className='flex items-center justify-center bg-transparent text-white w-[40%] md:w-[25%] m-auto py-1.5 px-4 text-center'>
             <div className={`mr-2`} id='tic-tac'>
               <BsAlarmFill size="24px" color='white'/>
             </div>

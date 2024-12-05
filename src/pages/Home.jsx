@@ -33,21 +33,20 @@ const Home = () => {
   return (
     <>
         <Header />
-        
             {loading ? <MutatingDots
             visible={true}
             height="100"
             width="100"
-            color="#000"
-            secondaryColor="#000"
+            color="#fff"
+            secondaryColor="#fff"
             radius="12.5"
             ariaLabel="mutating-dots-loading"
             wrapperClass="m-auto w-[100%] h-[100vh] flex justify-center items-center"
             /> : <>
-            <section className="mb-[5%] md:mt-[15%] absolute bottom-10 w-[100%]">
+            <section className="mb-[5%] md:mt-[15%] absolute bottom-10 w-[100%] z-0">
             <div className="text-center w-[90%] md:w-[60%] m-auto mt-[10%] md:mt-[10%] ">
-                <h1 className="text-3xl md:text-5xl font-extrabold mb-4  m-auto">{event.slogan}</h1>
-                <p className="text-lg md:text-xl">{event.description}</p>
+                <h1 className="text-3xl md:text-5xl text-white font-extrabold mb-4  m-auto">{event.slogan}</h1>
+                <p className="text-lg md:text-xl text-white  opacity-70">{event.description}</p>
             </div>
             <div className="w-[90%] md:w-[60%] m-auto flex flex-col items-center rounded bg-white py-3 mt-10 shadow-md md:flex-row md:justify-around" >
                 
@@ -59,7 +58,7 @@ const Home = () => {
                 
                     {!hideButtons ? <>
                         <p className="text-center">Tickets are free, but the places are limited</p>
-                        <Button text="Grab Your Ticket" variant="filled" action={() => setPopup(true)} iconComponent={<BsFillTicketPerforatedFill />}  color="black" />
+                        <Button text="Grab Your Ticket" variant="filled" action={() => setPopup(true)} iconComponent={<BsFillTicketPerforatedFill />}  color="#754FA0" />
     
                     </>
                     
@@ -69,7 +68,7 @@ const Home = () => {
 
 
                     }
-                    <Button text="Get More Info" variant="filled" action={() => setPopup(true)} iconComponent={<MdInfo />} color="black"/>
+                    <Button text="Get More Info" variant="outlined" action={() => setPopup(true)} iconComponent={<MdInfo />} color="#754FA0" />
                     </div>
                 <div>
 
@@ -79,7 +78,6 @@ const Home = () => {
 
             {!hideButtons && <Countdown date={event?.date}  hideButtons={setHideButtons}/>}
         </section>
-        </>}
         <PopUp isOpen={popUp} trigger={setPopup} >
             {
             !owner && !ticket 
@@ -89,7 +87,9 @@ const Home = () => {
             :<TicketDownload event={event} ticket={ticket} owner={owner} /> } 
 
         </PopUp>
+        </>}
         
+
     
     </>
   );
