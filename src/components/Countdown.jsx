@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import { BsAlarmFill } from 'react-icons/bs';
-import  "../app.css"
 
 const Countdown = ({ date, hideButtons }) => {
   const [today, setToday] = useState(false); 
