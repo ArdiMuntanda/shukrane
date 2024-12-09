@@ -32,7 +32,7 @@ const Home = () => {
 
   return (
     <>
-        <Header />
+        <Header show={popUp ? false : true} />
             {loading ? <MutatingDots
             visible={true}
             height="100"

@@ -2,11 +2,12 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { FaFacebookF,FaYoutube,FaSquareInstagram, FaInstagram } from "react-icons/fa6";
 import logo from '../assets/shukran logo.svg'
+import PropTypes from "prop-types";
 
 
-const Header = () => {
+const Header = ({show=true}) => {
   return (
-    <header className="flex justify-between items-center  py-4 z-50 absolute w-[100%]">
+    <header className={` ${show ? 'flex' : 'hidden'} md:flex  justify-between items-center  py-4 z-50 absolute w-[100%]`} >
         <h1 className="mx-4 md:mx-8 ">
             <img src={logo} alt="shukran logo" className="h-16" />
         </h1> 
@@ -20,4 +21,7 @@ const Header = () => {
   );
 };
 
+Header.propTypes = {
+  show: PropTypes.bool,
+}
 export default Header;
