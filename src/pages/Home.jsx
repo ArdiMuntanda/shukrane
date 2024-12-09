@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import Header from "../components/Header";
-import Countdown from "../components/countdown";
+import Countdown from "../components/Countdown";
 import OwnerForm from "../components/OwnerForm";
 import { supabase } from "../supabase/supabaseClient";
 import Button from "../components/Button";
