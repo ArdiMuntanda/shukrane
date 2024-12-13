@@ -6,6 +6,7 @@ import { jsPDF } from "jspdf";
 import html2canvas from "html2canvas";
 import extractDate from '../utils/dateFormat';
 import { IoMdBus } from 'react-icons/io';
+import Ticket from './Ticket';
 
 function TicketDownload({owner, ticket, event}) {
     const pageRef = useRef();
@@ -46,25 +47,9 @@ function TicketDownload({owner, ticket, event}) {
             </ul>
           </section>
           <section ref={pageRef} className='md:w-[65%] m-auto flex items-center justify-between bg-gray-500 rounded-lg my-8 px-4'>
-            <div className='flex justify-left items-center border-r-2 border-dashed py-3 pr-2 w-[95%] '>
-                <div className='bg-white rounded  p-1  mr-2'>
-                    <img src={ticket.qr} alt="ticket qr code" className='w-[100%]'/>
-                </div>
-                <ul className='text-left mx-4'>
-                    <li className='text-[1rem] font-bold'>{owner?.firstname}</li>
-                    <li className='text-[1rem] font-bold'>{owner?.lastname}</li>
-                    <li className='text-[.7rem]'>{owner?.tel}</li>
-                </ul>
-                <aside className='sm:text-[.7rem] mx-4 md:mx-10 w-[20%] '>
-                    <div>{extractDate(event?.date)}</div>
-                    <div>location</div>
-                    <div>{ticket.bus ? <><IoMdBus size={40}/> </> : null}</div>
-                </aside>
-
-            </div>
-            <div className='-rotate-90 text-4xl text-center font-extrabold '>
-                {event.nbr_ticket + 1}
-            </div>
+            {ticket && 
+                <Ticket ticketRank={event.nbr_ticket + 1} qrCode={ticket.qr} bus={ticket.bus} />
+            }
           </section>
           <div className='my-6 w-[100%] flex justify-around'>
             <Button text="Download" variant="filled" color="black" iconComponent={<MdDownload />} action={handleDownloadPDF} />

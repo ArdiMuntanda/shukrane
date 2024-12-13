@@ -191,11 +191,11 @@ const OwnerForm = ({event_id, remainingTicket, ownerSetter, ticketSetter}) => {
             <div className=" flex justify-center ">
               <Button text="save" variant="filled" color="#754FA0" iconComponent={!loading ? <MdSave /> : <MutatingDots
             visible={true}
-            height="100"
-            width="100"
+            height="30"
+            width="30"
             color="#fff"
             secondaryColor="#fff"
-            radius="12.5"
+            radius="3.75"
             ariaLabel="mutating-dots-loading"
             />} action={handleSave} />
             </div> 

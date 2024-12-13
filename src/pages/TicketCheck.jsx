@@ -73,7 +73,7 @@ const TicketCheck = () => {
         <section className='md:w-[65%] m-auto flex items-center justify-between rounded-lg my-8 px-4 '>
         {ticket && 
             
-            <Ticket ticketRank={event.nbr_ticket + 1} qrCode={ticket.qr} bus={true} />
+            <Ticket ticketRank={event.nbr_ticket + 1} qrCode={ticket.qr} bus={ticket.bus} />
         }
       </section>
 
