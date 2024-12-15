@@ -4,7 +4,7 @@ import generateTicketNbr from "../utils/generateTicketNbr";
 export async function newTicket(event_id, bus, state, owner, ticketRank) {
     // create the ticket 
     const ticketNbr = generateTicketNbr(); 
-    const qrCode = "https://api.qrserver.com/v1/create-qr-code/?size=150x150&format=svg&data="+ticketNbr.toString()+ticketRank.toString(); 
+    const qrCode = "https://api.qrserver.com/v1/create-qr-code/?size=150x150&format=svg&data="+"https://shukran-pink.vercel.app/ticket/"+ticketNbr.toString()+ticketRank.toString(); 
 
     const { data, error } = await supabase
   .from('tickets')

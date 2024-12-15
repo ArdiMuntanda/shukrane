@@ -21,7 +21,7 @@ export default function Button({ variant="filled", iconSize=24, iconComponent,
     >
       {/* Render the icon component if provided, with the passed color */}
       {iconComponent && (
-        <span className="mx-2 h-6 flex items-end">
+        <span className="mr-2 h-6 flex items-end">
           {/* I'm cloning so I can style the icon */}
           {React.cloneElement(iconComponent, {size: iconSize })}
         </span>

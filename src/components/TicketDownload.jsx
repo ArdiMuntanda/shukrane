@@ -46,7 +46,7 @@ function TicketDownload({owner, ticket, event}) {
                 <li className='flex items-center justify-center'>{ticket.bus ? <><IoMdBus size={40}/> Bus included</> : null}</li>
             </ul>
           </section>
-          <section ref={pageRef} className='md:w-[65%] m-auto flex items-center justify-between bg-gray-500 rounded-lg my-8 px-4'>
+          <section ref={pageRef} className='md:w-[65%] m-auto flex items-center justify-between rounded-lg my-8 px-4 '>
             {ticket && 
                 <Ticket ticketRank={event.nbr_ticket + 1} qrCode={ticket.qr} bus={ticket.bus} />
             }

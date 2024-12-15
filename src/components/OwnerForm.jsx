@@ -6,7 +6,7 @@ import PropTypes from "prop-types";
 import {uploadImage} from "../supabase/saveImage";
 import {newTicket} from "../supabase/newTicket";
 import { updateTicketCount } from "../supabase/ticketCount";
-import { MutatingDots } from "react-loader-spinner";
+import { Oval } from "react-loader-spinner";
 
 
 
@@ -189,13 +189,13 @@ const OwnerForm = ({event_id, remainingTicket, ownerSetter, ticketSetter}) => {
 
           </form>
             <div className=" flex justify-center ">
-              <Button text="save" variant="filled" color="#754FA0" iconComponent={!loading ? <MdSave /> : <MutatingDots
+              <Button text="save" variant="filled" color="#754FA0" iconComponent={!loading ? <MdSave /> : <Oval
             visible={true}
-            height="30"
-            width="30"
+            height="25"
+            width="25"
             color="#fff"
             secondaryColor="#fff"
-            radius="3.75"
+            strokeWidth={6}
             ariaLabel="mutating-dots-loading"
             />} action={handleSave} />
             </div> 

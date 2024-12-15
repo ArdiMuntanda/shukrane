@@ -9,6 +9,7 @@ import { BsFillTicketPerforatedFill } from "react-icons/bs";
 import { MdInfo } from "react-icons/md";
 import TicketDownload from "../components/TicketDownload";
 import { MutatingDots } from "react-loader-spinner";
+import Flyer from "../components/Flyer";
 
 
 const Home = () => { 
@@ -18,6 +19,7 @@ const Home = () => {
     const [owner, setOwner] = useState(null); 
     const [ticket, setTicket] = useState(null);
     const [hideButtons, setHideButtons] = useState(false);
+    const [flyer, setFlyer] = useState(false)
   
   useEffect(() => {
     setLoading(true); 
@@ -32,7 +34,7 @@ const Home = () => {
 
   return (
     <>
-        <Header show={popUp ? false : true} />
+        <Header show={popUp||flyer ? false : true} />
             {loading ? <MutatingDots
             visible={true}
             height="100"
@@ -68,7 +70,7 @@ const Home = () => {
 
 
                     }
-                    <Button text="Get More Info" variant="outlined" action={() => setPopup(true)} iconComponent={<MdInfo />} color="#754FA0" />
+                    <Button text="Get More Info" variant="outlined" action={() => setFlyer(true)} iconComponent={<MdInfo />} color="#754FA0" />
                     </div>
                 <div>
 
@@ -86,6 +88,9 @@ const Home = () => {
 
             :<TicketDownload event={event} ticket={ticket} owner={owner} /> } 
 
+        </PopUp>
+        <PopUp isOpen={flyer} trigger={setFlyer} >
+                <Flyer flyer={event.flyer} />
         </PopUp>
         </>}
         
